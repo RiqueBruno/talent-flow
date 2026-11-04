@@ -1,13 +1,20 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import {
+  Briefcase,
+  Calendar,
+  LayoutGrid,
+  Settings,
+  UserGroup,
+} from 'lucide-react'
 
 const Header = () => {
   const navLinks = [
-    { name: 'Dashboard', href: '/', icon: 'dashboard' },
-    { name: 'Candidates', href: '/Candidates', icon: 'candidates' },
-    { name: 'Jobs', href: '/Jobs', icon: 'jobs' },
-    { name: 'Interviews', href: '/Interviews', icon: 'interviews' },
-    { name: 'Settings', href: '/Settings', icon: 'settings' },
+    { name: 'Dashboard', href: '/', icon: <LayoutGrid /> },
+    { name: 'Candidates', href: '/Candidates', icon: <UserGroup /> },
+    { name: 'Jobs', href: '/Jobs', icon: <Briefcase /> },
+    { name: 'Interviews', href: '/Interviews', icon: <Calendar /> },
+    { name: 'Settings', href: '/Settings', icon: <Settings /> },
   ]
   return (
     <header className="flex items-center justify-between p-4 bg-background border-b border-border">
