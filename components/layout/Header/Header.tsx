@@ -10,11 +10,14 @@ const Header = () => {
     { name: 'Settings', href: '/Settings', icon: 'settings' },
   ]
   return (
-    <header>
-      <div>
-        <Image src="/logo.png" alt="Logo" width={100} height={50} />
-        <h1>Talent Flow</h1>
-      </div>
+    <header className="flex items-center justify-between p-4 bg-background border-b border-border">
+      <Link
+        href="/"
+        className="flex items-baseline space-x-2 bg-foreground/60 p-2 rounded-md hover:bg-foreground/80 transition-colors duration-200"
+      >
+        <Image src="/logo.webp" alt="Logo" width={50} height={50} />
+        <h1 className="text-lg font-bold text-background">Talent Flow</h1>
+      </Link>
       <nav>
         <ul>
           {navLinks.map((link) => (
