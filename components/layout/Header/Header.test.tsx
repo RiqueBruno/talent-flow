@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import Header from './Header'
 
 describe('Header component', () => {
@@ -30,4 +30,14 @@ describe('Header component', () => {
       //expect(darkModeButton).toBeInTheDocument()
       //expect(logoutButton).toBeInTheDocument()
     }))
+  it('Header mobile view', () => {
+    const btn = document.querySelector('.mobile-menu-button')
+    expect(btn).toBeInTheDocument()
+
+    if (window.innerWidth < 641 && btn) {
+      fireEvent.click(btn)
+      const navigation = screen.getByRole('navigation')
+      expect(navigation).toBeVisible()
+    }
+  })
 })
