@@ -1,6 +1,10 @@
+'use client'
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
+  X,
+  Menu,
   Briefcase,
   Calendar,
   LayoutGrid,
@@ -9,6 +13,7 @@ import {
 } from 'lucide-react'
 
 const Header = () => {
+  const [isOpen, setIsOpen] = useState(false)
   const navLinks = [
     { name: 'Dashboard', href: '/', icon: <LayoutGrid /> },
     { name: 'Candidates', href: '/Candidates', icon: <UserGroup /> },
@@ -16,6 +21,7 @@ const Header = () => {
     { name: 'Interviews', href: '/Interviews', icon: <Calendar /> },
     { name: 'Settings', href: '/Settings', icon: <Settings /> },
   ]
+
   return (
     <header className="flex items-center justify-between p-4 bg-background border-b border-border">
       <Link
@@ -25,13 +31,14 @@ const Header = () => {
         <Image src="/logo.webp" alt="Logo" width={50} height={50} />
         <h1 className="text-lg font-bold text-background">Talent Flow</h1>
       </Link>
+      <button>{isOpen ? <X /> : <Menu />}</button>
       <nav>
-        <ul>
+        <ul className="md:flex items-center space-x-4 text-foreground">
           {navLinks.map((link) => (
             <li key={link.name}>
               <Link href={link.href}>
-                <span>{link.icon}</span>
-                <p>{link.name}</p>
+                <span className="md:hidden">{link.icon}</span>
+                <p className="">{link.name}</p>
               </Link>
             </li>
           ))}
