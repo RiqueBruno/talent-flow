@@ -22,6 +22,10 @@ const Header = () => {
     { name: 'Settings', href: '/Settings', icon: <Settings /> },
   ]
 
+  const HandleMenuToggle = () => {
+    setIsOpen(!isOpen)
+  }
+
   return (
     <header className="flex items-center justify-between p-4 bg-background border-b border-border">
       <Link
@@ -31,7 +35,7 @@ const Header = () => {
         <Image src="/logo.webp" alt="Logo" width={50} height={50} />
         <h1 className="text-lg font-bold text-background">Talent Flow</h1>
       </Link>
-      <button>{isOpen ? <X /> : <Menu />}</button>
+      <button onClick={HandleMenuToggle}>{isOpen ? <X /> : <Menu />}</button>
       <nav>
         <ul className="md:flex items-center space-x-4 text-foreground">
           {navLinks.map((link) => (
